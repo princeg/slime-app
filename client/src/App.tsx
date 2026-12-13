@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
 import { api, type ApiResponse } from "./api";
-
-const FIELDS = actionFields<typeof Actions>();
 
 type Slime = ApiResponse<typeof api, "listSlimes">["slimes"][number];
 type SlimeType = Slime["slimeType"];
@@ -2781,7 +2776,7 @@ export function App() {
 
   return (
     <div className="dot-bg min-h-dvh text-[var(--text)]">
-      <SafeAreaTopScrim backgroundColor="var(--bg)" />
+      <div aria-hidden="true" style={{ height: "env(safe-area-inset-top)", background: "var(--bg)" }} />
 
       {confetti > 0 && (
         <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
@@ -3644,7 +3639,7 @@ export function App() {
                 </label>
                 <div className="mt-1.5 flex gap-2">
                   <input
-                    {...FIELDS.saveSlime.name}
+                    name="name" maxLength={40}
                     id="slime-name"
                     aria-label="Name your slime"
                     value={slimeName}
