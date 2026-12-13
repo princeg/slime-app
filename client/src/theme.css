@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fff5fb;
+  --surface: #ffffff;
+  --text: #4a235a;
+  --dim: #8a6d99;
+  --border: #f3d9ec;
+  --accent: #ff5da2;
+  --on-accent: #ffffff;
+  --radius: 24px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #fdf0fa;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #241233;
+    --surface: #35204d;
+    --text: #ffeef8;
+    --dim: #c9a8dd;
+    --border: #52336e;
+    --accent: #ff7ab5;
+    --on-accent: #3d0f2b;
+    --space-surface-alt: #2d1a42;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* Polka-dot candy backdrop */
+.dot-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle, rgba(255, 93, 162, 0.14) 5px, transparent 6px),
+    radial-gradient(circle, rgba(76, 201, 240, 0.14) 5px, transparent 6px),
+    radial-gradient(circle, rgba(255, 217, 61, 0.16) 4px, transparent 5px);
+  background-size: 90px 90px, 130px 130px, 70px 70px;
+  background-position: 0 0, 45px 60px, 20px 35px;
+}
+
+@keyframes slime-wobble {
+  0%, 100% { transform: scale(1, 1); }
+  25% { transform: scale(1.03, 0.96); }
+  50% { transform: scale(0.98, 1.03); }
+  75% { transform: scale(1.015, 0.985); }
+}
+.anim-wobble {
+  transform-origin: 50% 92%;
+  animation: slime-wobble 2.6s ease-in-out infinite;
+}
+
+@keyframes slime-mixing {
+  0% { transform: rotate(0deg) scale(1, 1); }
+  25% { transform: rotate(-3deg) scale(1.06, 0.93); }
+  50% { transform: rotate(0deg) scale(0.95, 1.06); }
+  75% { transform: rotate(3deg) scale(1.06, 0.93); }
+  100% { transform: rotate(0deg) scale(1, 1); }
+}
+.anim-mixing {
+  transform-origin: 50% 90%;
+  animation: slime-mixing 0.55s ease-in-out infinite;
+}
+
+@keyframes stir-spoon {
+  0% { transform: rotate(-24deg) translateX(-14px); }
+  50% { transform: rotate(24deg) translateX(14px); }
+  100% { transform: rotate(-24deg) translateX(-14px); }
+}
+.anim-stir {
+  transform-origin: 50% 0%;
+  animation: stir-spoon 0.55s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+.anim-blink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: blink 4.2s ease-in-out infinite;
+}
+
+@keyframes play-squish {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.28, 0.58); }
+  65% { transform: scale(0.9, 1.14); }
+  85% { transform: scale(1.05, 0.95); }
+  100% { transform: scale(1, 1); }
+}
+.anim-squish {
+  transform-origin: 50% 95%;
+  animation: play-squish 0.8s ease-in-out;
+}
+
+@keyframes play-stretch {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale(1.55, 0.78); }
+  60% { transform: scale(1.6, 0.74); }
+  80% { transform: scale(0.88, 1.16); }
+  100% { transform: scale(1, 1); }
+}
+.anim-stretch {
+  transform-origin: 50% 95%;
+  animation: play-stretch 1s ease-in-out;
+}
+
+@keyframes play-bounce {
+  0% { transform: translateY(0) scale(1.12, 0.85); }
+  30% { transform: translateY(-90px) scale(0.92, 1.1); }
+  55% { transform: translateY(0) scale(1.2, 0.78); }
+  72% { transform: translateY(-38px) scale(0.96, 1.05); }
+  88% { transform: translateY(0) scale(1.08, 0.92); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.anim-bounce-play {
+  transform-origin: 50% 95%;
+  animation: play-bounce 1.05s ease-in-out;
+}
+
+@keyframes play-poke {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale(1.1, 0.86); }
+  70% { transform: scale(0.95, 1.07); }
+  100% { transform: scale(1, 1); }
+}
+.anim-poke {
+  transform-origin: 50% 95%;
+  animation: play-poke 0.5s ease-in-out;
+}
+
+@keyframes bubble-grow {
+  0% { transform: scale(0.1); opacity: 0.9; }
+  70% { transform: scale(1); opacity: 0.75; }
+  88% { transform: scale(1.12); opacity: 0.85; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.anim-bubble {
+  transform-origin: 50% 100%;
+  animation: bubble-grow 1.4s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.7; }
+}
+.anim-confetti {
+  animation: confetti-fall 2.6s ease-in forwards;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.anim-pop-in {
+  animation: pop-in 0.45s ease-out;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-70px); opacity: 0; }
+}
+.anim-float-up {
+  animation: float-up 0.9s ease-out forwards;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.anim-twinkle {
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wobble, .anim-mixing, .anim-stir, .anim-blink, .anim-twinkle {
+    animation: none;
+  }
+}
+
+/* Gooier deformation: squash, stretch and a little skew, like real slime. */
+@keyframes goo-wobble {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  22% { transform: scale(1.045, 0.945) skewX(-1.6deg); }
+  48% { transform: scale(0.972, 1.04) skewX(1.4deg); }
+  72% { transform: scale(1.02, 0.982) skewX(-0.8deg); }
+}
+.anim-wobble {
+  transform-origin: 50% 94%;
+  animation: goo-wobble 2.9s ease-in-out infinite;
+}
+
+@keyframes goo-mixing {
+  0% { transform: rotate(0deg) scale(1, 1) skewX(0deg); }
+  25% { transform: rotate(-3.5deg) scale(1.08, 0.91) skewX(-3deg); }
+  50% { transform: rotate(0deg) scale(0.93, 1.09) skewX(0deg); }
+  75% { transform: rotate(3.5deg) scale(1.08, 0.91) skewX(3deg); }
+  100% { transform: rotate(0deg) scale(1, 1) skewX(0deg); }
+}
+.anim-mixing {
+  transform-origin: 50% 92%;
+  animation: goo-mixing 0.55s ease-in-out infinite;
+}
+
+@keyframes goo-squish {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  32% { transform: scale(1.34, 0.52) skewX(-2deg); }
+  58% { transform: scale(0.87, 1.18) skewX(2.4deg); }
+  78% { transform: scale(1.09, 0.92) skewX(-1.2deg); }
+  100% { transform: scale(1, 1) skewX(0deg); }
+}
+.anim-squish { animation: goo-squish 0.85s ease-in-out; }
+
+@keyframes goo-stretch {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  38% { transform: scale(1.62, 0.72) skewX(-4deg); }
+  58% { transform: scale(1.68, 0.68) skewX(3deg); }
+  80% { transform: scale(0.86, 1.18) skewX(2deg); }
+  100% { transform: scale(1, 1) skewX(0deg); }
+}
+.anim-stretch { animation: goo-stretch 1.05s ease-in-out; }
+
+@keyframes goo-poke {
+  0% { transform: scale(1, 1); }
+  38% { transform: scale(1.13, 0.82) skewX(-1.5deg); }
+  68% { transform: scale(0.94, 1.09) skewX(1.2deg); }
+  100% { transform: scale(1, 1); }
+}
+.anim-poke { animation: goo-poke 0.55s ease-in-out; }
+
+/* Glitter / drops falling from a bottle onto the slime. --fall is the drop
+   distance in SVG units, --sway a little sideways drift. */
+@keyframes sprinkle-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--sway, 0px), var(--fall, 90px)) rotate(140deg); opacity: 0.15; }
+}
+.anim-sprinkle-fall {
+  animation: sprinkle-fall 0.55s ease-in forwards;
+}
+
+@keyframes bottle-shake {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  20% { transform: rotate(-7deg) translate(-3px, 2px); }
+  45% { transform: rotate(6deg) translate(3px, -2px); }
+  70% { transform: rotate(-5deg) translate(-2px, 1px); }
+}
+.anim-bottle-shake {
+  transform-origin: 50% 30%;
+  transform-box: fill-box;
+  animation: bottle-shake 0.38s ease-in-out infinite;
+}
+
+@keyframes pour-ripple {
+  0% { transform: scale(0.35); opacity: 0.85; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.anim-ripple {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pour-ripple 0.7s ease-out infinite;
+}
+
+@keyframes bob-invite {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.anim-bob {
+  animation: bob-invite 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bottle-shake, .anim-bob, .anim-ripple { animation: none; }
+}
